@@ -1480,3 +1480,205 @@ _Usage:_
 
 "The billing service is a dark factory. The agents merge all changes that pass CI. Nobody read that change."
 
+
+## Section 8 — ⭐ My Words
+
+### ⭐ Prompt
+
+The message you send to the [model](#model). It can be a question, an instruction, or a pasted file. A clear prompt says what you want, gives the needed details, and says what a good answer looks like.
+
+_Usage:_
+
+"It wrote the wrong function."
+
+"Your prompt only said 'fix it'. Say which file, what is broken, and what should happen instead."
+
+### ⭐ Temperature
+
+A setting that controls how random the model's answers are. Low temperature gives steady, repeatable answers. High temperature gives more creative and surprising answers, with more mistakes.
+
+_Usage:_
+
+"Why does the code change every time I ask?"
+
+"Temperature is high. Turn it down for code, keep it up for brainstorming names."
+
+### ⭐ Fine-tuning
+
+Extra [training](#training) on a model that already exists, using your own examples. It changes the model's [parameters](#parameters) so it gets better at one narrow job. It is slower and costs more than writing a better prompt.
+
+_Usage:_
+
+"Should we fine-tune a model on our support tickets?"
+
+"Try good examples in the prompt first. Fine-tune only if that still is not enough."
+
+### ⭐ RAG
+
+Short for Retrieval-Augmented Generation. Before answering, the system searches your own documents and puts the best matching pieces into the [context](#context). The model then answers from those pieces instead of only from memory.
+
+_Usage:_
+
+"How does the bot know our refund policy?"
+
+"RAG. It finds the policy page and adds it to the context before it answers."
+
+### ⭐ Embedding
+
+A list of numbers that stands for the meaning of a piece of text. Texts with similar meaning get similar numbers, so a computer can measure how close two ideas are. Embeddings power search by meaning, not just by matching words.
+
+_Usage:_
+
+"I searched 'cancel my plan' and it found the 'end subscription' page."
+
+"That is embeddings. The two phrases mean the same thing, so their numbers are close."
+
+### ⭐ Vector database
+
+A database built to store [embeddings](#-embedding) and quickly find the ones closest to a question. It is the memory shelf that [RAG](#-rag) searches.
+
+_Usage:_
+
+"Where do we keep all 10,000 document chunks?"
+
+"In a vector database. It returns the ten closest chunks in milliseconds."
+
+### ⭐ Prompt injection
+
+An attack where hidden instructions are placed inside content the model reads, like a web page, email or file. The model may follow those instructions as if you wrote them. Treat anything the agent reads as data, not as orders.
+
+_Usage:_
+
+"The agent tried to email our API key to a stranger!"
+
+"The web page it read had hidden text telling it to. That is prompt injection."
+
+### ⭐ Few-shot prompting
+
+Putting a few worked examples in the [prompt](#-prompt) so the model copies the pattern. Zero-shot means no examples; few-shot means two to five.
+
+_Usage:_
+
+"It keeps formatting the dates wrong."
+
+"Give it three examples of the format you want. Few-shot fixes that fast."
+
+### ⭐ Chain of thought
+
+When the model writes out its steps before the final answer. Thinking step by step helps on maths, logic and planning, because each step becomes [context](#context) for the next one.
+
+_Usage:_
+
+"It got the sum wrong."
+
+"Ask it to show its working first. Chain of thought makes these mistakes rarer."
+
+### ⭐ Reasoning model
+
+A [model](#model) trained to think for a while before it answers, usually with hidden [chain of thought](#-chain-of-thought). It is slower and uses more [output tokens](#output-tokens), but it is better at hard problems.
+
+_Usage:_
+
+"Should I use the reasoning model to rename a variable?"
+
+"No. Save it for hard bugs and planning. Use a fast model for small edits."
+
+### ⭐ Multimodal
+
+A model that understands more than text, such as images, audio, screenshots or video. You can show it a chart or a UI screenshot and ask about it.
+
+_Usage:_
+
+"Can it read my error from a screenshot?"
+
+"Yes, it is multimodal. Paste the screenshot and ask."
+
+### ⭐ Guardrails
+
+Rules and checks around a model that stop bad outputs or actions. They can block topics, check formats, or ask a human before risky steps like deleting files.
+
+_Usage:_
+
+"What stops the agent from deleting the database?"
+
+"Guardrails. Deletes need a human to approve them first."
+
+### ⭐ Rate limit
+
+A cap on how many requests or [tokens](#token) you can send to a [model provider](#model-provider) in a set time. Go over it and your requests are slowed or rejected for a while.
+
+_Usage:_
+
+"Why did my script stop with error 429?"
+
+"You hit the rate limit. Add a short wait between calls."
+
+### ⭐ API key
+
+A secret password that lets your code use a model provider's service and bills your account. Never paste it into public code, screenshots or chats.
+
+_Usage:_
+
+"I pushed my code to GitHub and got a huge bill."
+
+"Your API key was in the code. Delete that key now and make a new one."
+
+### ⭐ Latency
+
+How long you wait between sending a request and getting the first part of the answer. Bigger models, longer [context](#context) and slow networks all add latency.
+
+_Usage:_
+
+"The chatbot feels slow."
+
+"Latency is 4 seconds. Use a smaller model or stream the answer as it is written."
+
+### ⭐ Open-weights model
+
+A model whose [parameters](#parameters) are published, so anyone can download it and run it on their own computer or server. Closed models can only be used through the company's service.
+
+_Usage:_
+
+"Can I run AI with no internet?"
+
+"Yes, with an open-weights model on your own laptop, if it is powerful enough."
+
+### ⭐ Quantization
+
+Shrinking a model by storing its numbers with less detail, for example 4 bits instead of 16. The model gets smaller and faster and fits on cheaper hardware, with a small loss in quality.
+
+_Usage:_
+
+"The model needs 40 GB but my laptop has 16 GB."
+
+"Use a quantized version. It is a fraction of the size."
+
+### ⭐ Distillation
+
+Training a small "student" model to copy the answers of a big "teacher" model. The student ends up much cheaper and faster, and keeps much of the teacher's skill.
+
+_Usage:_
+
+"How is the mini model so good for its size?"
+
+"It was distilled from the big one."
+
+### ⭐ Eval
+
+A test set used to measure how well a model or prompt works. You run the same questions before and after a change and compare the scores, instead of guessing.
+
+_Usage:_
+
+"Is the new prompt better?"
+
+"Run the eval. If the score went up from 70% to 85%, keep it."
+
+### ⭐ Diff
+
+A view of exactly what changed in a file: lines added and lines removed. Reading the diff is how you check an [agent](#agent)'s work before you accept it.
+
+_Usage:_
+
+"The agent says it fixed the bug."
+
+"Read the diff first. Make sure it did not also change things you did not ask for."
