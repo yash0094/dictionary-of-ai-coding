@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Coding Dictionary · yash0094</title>
+<meta name="description" content="AI coding jargon, explained in plain English. Searchable.">
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --ink:#1d1b18; --muted:#6b665e; --line:#e7e2d9;
+    --accent:#e8590c; --accent-soft:#fff1e6; --star:#f5b301; --code:#f3efe8;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14130f; --card:#1d1c18; --ink:#f1ede6; --muted:#a39d92; --line:#2e2c27;
+      --accent:#ff8a3d; --accent-soft:#2b1d12; --code:#26241f; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:150px}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px}
+
+  header{padding:48px 0 20px}
+  .kicker{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1{font-size:clamp(34px,6vw,52px); line-height:1.05; margin:8px 0 10px; letter-spacing:-.02em}
+  .tag{color:var(--muted); font-size:18px; margin:0}
+  .credit{margin-top:14px; font-size:14px; color:var(--muted)}
+
+  .bar{position:sticky; top:0; z-index:5; background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:blur(8px); padding:14px 0 10px; border-bottom:1px solid var(--line)}
+  .searchrow{display:flex; gap:8px}
+  #q{flex:1; font:inherit; font-size:17px; padding:12px 16px; border-radius:12px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink); outline:none}
+  #q:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  button{font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); padding:10px 14px}
+  button:hover{border-color:var(--accent)}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+  .chip{font-size:13px; padding:5px 11px; border-radius:999px}
+  .chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .count{font-size:13px; color:var(--muted); margin-top:8px}
+
+  main{padding:20px 0 80px}
+  .section-title{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+    margin:34px 0 10px; font-weight:700}
+  .term{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px; margin:12px 0; transition:border-color .2s}
+  .term.flash{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .term.mine{border-left:4px solid var(--star)}
+  .term h3{margin:0 0 6px; font-size:22px; letter-spacing:-.01em; display:flex; align-items:center; gap:8px}
+  .term h3 a.anchor{opacity:0; text-decoration:none; font-size:16px; color:var(--muted)}
+  .term:hover h3 a.anchor{opacity:1}
+  .term .body p{margin:.5em 0}
+  .term .body table{border-collapse:collapse; width:100%; font-size:14px; display:block; overflow-x:auto}
+  .term .body th,.term .body td{border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top}
+  .term .body code{background:var(--code); padding:1px 5px; border-radius:5px; font-size:.9em}
+  .term .body pre{background:var(--code); padding:12px; border-radius:10px; overflow-x:auto}
+  .term .body blockquote{margin:.6em 0; padding:.2em 1em; border-left:3px solid var(--line); color:var(--muted)}
+  .term .body img{max-width:100%}
+  mark{background:var(--accent-soft); color:inherit; padding:0 2px; border-radius:3px}
+  .empty,.loading{text-align:center; color:var(--muted); padding:60px 0}
+  footer{color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding:24px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Yashwanth's</div>
+    <h1>AI Coding Dictionary</h1>
+    <p class="tag">AI coding jargon, explained in plain English.</p>
+    <p class="credit">Forked from <a href="https://github.com/mattpocock/dictionary-of-ai-coding">Dictionary of AI Coding</a> by Matt Pocock. My own additions are marked ⭐.</p>
+  </header>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search a word… (press / to focus)" autocomplete="off">
+      <button id="rand" title="Show a random word">🎲 Random</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="list"><div class="loading">Loading dictionary…</div></main>
+  <footer>
+    Words come live from <a href="https://github.com/yash0094/dictionary-of-ai-coding">github.com/yash0094/dictionary-of-ai-coding</a>.
+    Add a word to the README there and it shows up here.
+  </footer>
+</div>
+
+<script>
+const SOURCES = [
+  "https://raw.githubusercontent.com/yash0094/dictionary-of-ai-coding/main/README.md",
+  "README.md"
+];
+
+// GitHub-style heading slug, so links like (#context-window) keep working
+function slug(s){
+  return s.trim().toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .replace(/\s/g, "-");
+}
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+let terms = [];          // {name, id, section, html, text, mine}
+let sections = [];
+let activeSection = "All";
+
+async function load(){
+  let md = null;
+  for (const url of SOURCES){
+    try { const r = await fetch(url, {cache:"no-cache"}); if (r.ok){ md = await r.text(); break; } } catch(e){}
+  }
+  if (!md){ document.getElementById("list").innerHTML = '<div class="empty">Could not load the dictionary. Check your internet and refresh.</div>'; return; }
+  parse(md);
+  buildChips();
+  render();
+  if (location.hash) jumpTo(location.hash.slice(1));
+}
+
+function parse(md){
+  md = md.replace(/<!--[\s\S]*?-->/g, "");
+  const lines = md.split("\n");
+  let section = null, cur = null;
+  const flush = () => { if (cur){ cur.raw = cur.raw.join("\n").trim(); terms.push(cur); cur = null; } };
+  for (const line of lines){
+    const h2 = line.match(/^##\s+(.+)/);
+    const h3 = line.match(/^###\s+(.+)/);
+    if (h2 && !line.startsWith("###")){
+      flush();
+      const t = h2[1].trim();
+      section = /^Section/i.test(t) ? t.replace(/^Section\s*\d+\s*[—–-]\s*/i, "") : null;
+      if (section && !sections.includes(section)) sections.push(section);
+      continue;
+    }
+    if (h3 && section){
+      flush();
+      const name = h3[1].trim();
+      cur = { name, id: slug(name), section, raw: [], mine: name.includes("⭐") };
+      continue;
+    }
+    if (cur) cur.raw.push(line);
+  }
+  flush();
+  for (const t of terms){
+    t.html = marked.parse(t.raw);
+    const tmp = document.createElement("div"); tmp.innerHTML = t.html;
+    t.text = (t.name + " " + tmp.textContent).toLowerCase();
+  }
+}
+
+function buildChips(){
+  const box = document.getElementById("chips");
+  const all = ["All", ...sections];
+  if (terms.some(t => t.mine)) all.push("⭐ Mine");
+  box.innerHTML = all.map(s => `<button class="chip${s===activeSection?" on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+  box.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    activeSection = b.dataset.s; buildChips(); render();
+  };
+}
+
+function highlight(html, q){
+  if (!q) return html;
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")", "gi");
+  // only touch text outside tags
+  return html.replace(/(>[^<]+<)/g, seg => seg.replace(re, "<mark>$1</mark>"));
+}
+
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let list = terms.filter(t =>
+    (activeSection === "All" || (activeSection === "⭐ Mine" ? t.mine : t.section === activeSection)) &&
+    (!q || t.text.includes(q)));
+  // name matches first when searching
+  if (q) list.sort((a,b) => (b.name.toLowerCase().includes(q)) - (a.name.toLowerCase().includes(q)));
+
+  const out = [];
+  let lastSection = null;
+  for (const t of list){
+    if (!q && t.section !== lastSection){ out.push(`<div class="section-title">${esc(t.section)}</div>`); lastSection = t.section; }
+    out.push(`<article class="term${t.mine?" mine":""}" id="${t.id}">
+      <h3>${highlight(esc(t.name), q && t.name.toLowerCase().includes(q) ? q : "")}<a class="anchor" href="#${t.id}" title="Link to this word">#</a></h3>
+      <div class="body">${highlight(">"+t.html+"<", q).slice(1,-1)}</div></article>`);
+  }
+  document.getElementById("list").innerHTML = out.length ? out.join("") : `<div class="empty">No word matches “${esc(q)}”. Add it to your repo!</div>`;
+  document.getElementById("count").textContent = `${list.length} of ${terms.length} words`;
+}
+
+function jumpTo(id){
+  let el = document.getElementById(id);
+  if (!el){
+    // the word may be filtered out: clear filters and retry
+    document.getElementById("q").value = ""; activeSection = "All"; buildChips(); render();
+    el = document.getElementById(id);
+  }
+  if (!el) return;
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+}
+
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("rand").onclick = () => {
+  if (!terms.length) return;
+  const t = terms[Math.floor(Math.random()*terms.length)];
+  history.replaceState(null, "", "#" + t.id); jumpTo(t.id);
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault(); const id = decodeURIComponent(a.getAttribute("href").slice(1));
+  history.replaceState(null, "", "#" + id); jumpTo(id);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.id !== "q"){ e.preventDefault(); document.getElementById("q").focus(); }
+});
+
+load();
+</script>
+</body>
+</html>
