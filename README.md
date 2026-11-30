@@ -4,6 +4,8 @@
   Regenerate: npm run generate
 -->
 
+> Forked from [Dictionary of AI Coding](https://github.com/mattpocock/dictionary-of-ai-coding) by Matt Pocock. My own additions are marked ⭐.
+
 <p>
   <a href="https://www.aihero.dev/ai-coding-dictionary">
     <picture>
